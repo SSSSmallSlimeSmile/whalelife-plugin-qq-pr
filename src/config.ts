@@ -28,7 +28,7 @@ function classifyHostError(error: unknown): QQError | undefined {
   if (!(error instanceof Error) || error instanceof QQError) return undefined;
   const text = error.message || '';
   if (text.includes('会话正在处理')) return new QQError('busy', text);
-  if (text.includes('会话维护')) return new QQError('maintenance', text);
+  if (text.includes('维护')) return new QQError('maintenance', text);
   const code = (error as Error & { code?: unknown }).code;
   if (typeof code === 'string' && connectionCodes.has(code))
     return new QQError('connection', `连接中断（${code}）${text ? '：' + redact(text) : ''}`);
